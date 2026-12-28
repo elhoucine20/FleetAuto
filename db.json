@@ -1,0 +1,185 @@
+
+{
+  "vehicles": [
+    {
+      "id": 1,
+      "brand": "Dacia",
+      "model": "Logan",
+      "category": "Berline",
+      "year": 2022,
+      "plateNumber": "12345-A-6",
+      "pricePerDay": 250,
+      "mileage": 45000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Dacia+Logan"
+    },
+    {
+      "id": 2,
+      "brand": "Dacia",
+      "model": "Duster",
+      "category": "SUV",
+      "year": 2023,
+      "plateNumber": "23456-B-6",
+      "pricePerDay": 400,
+      "mileage": 28000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Dacia+Duster"
+    },
+    {
+      "id": 3,
+      "brand": "Renault",
+      "model": "Clio 5",
+      "category": "Citadine",
+      "year": 2021,
+      "plateNumber": "34567-C-6",
+      "pricePerDay": 300,
+      "mileage": 52000,
+      "available": false,
+      "image": "https://placehold.co/600x400?text=Renault+Clio"
+    },
+    {
+      "id": 4,
+      "brand": "Peugeot",
+      "model": "208",
+      "category": "Citadine",
+      "year": 2024,
+      "plateNumber": "45678-D-6",
+      "pricePerDay": 350,
+      "mileage": 12000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Peugeot+208"
+    },
+    {
+      "id": 5,
+      "brand": "Toyota",
+      "model": "Corolla",
+      "category": "Berline",
+      "year": 2022,
+      "plateNumber": "56789-E-6",
+      "pricePerDay": 450,
+      "mileage": 35000,
+      "available": false,
+      "image": "https://placehold.co/600x400?text=Toyota+Corolla"
+    },
+    {
+      "id": 6,
+      "brand": "Hyundai",
+      "model": "Tucson",
+      "category": "SUV",
+      "year": 2023,
+      "plateNumber": "67890-F-6",
+      "pricePerDay": 550,
+      "mileage": 22000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Hyundai+Tucson"
+    },
+    {
+      "id": 7,
+      "brand": "Volkswagen",
+      "model": "Golf 8",
+      "category": "Berline",
+      "year": 2021,
+      "plateNumber": "78901-G-6",
+      "pricePerDay": 500,
+      "mileage": 60000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Volkswagen+Golf"
+    },
+    {
+      "id": 8,
+      "brand": "Mercedes-Benz",
+      "model": "Classe C",
+      "category": "Luxe",
+      "year": 2024,
+      "plateNumber": "89012-H-6",
+      "pricePerDay": 900,
+      "mileage": 8000,
+      "available": false,
+      "image": "https://placehold.co/600x400?text=Mercedes+Classe+C"
+    },
+    {
+      "id": 9,
+      "brand": "BMW",
+      "model": "Serie 3",
+      "category": "Luxe",
+      "year": 2023,
+      "plateNumber": "90123-J-6",
+      "pricePerDay": 850,
+      "mileage": 15000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=BMW+Serie+3"
+    },
+    {
+      "id": 10,
+      "brand": "Ford",
+      "model": "Transit",
+      "category": "Utilitaire",
+      "year": 2022,
+      "plateNumber": "11223-K-6",
+      "pricePerDay": 600,
+      "mileage": 70000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Ford+Transit"
+    },
+    {
+      "id": 11,
+      "brand": "Fiat",
+      "model": "500",
+      "category": "Citadine",
+      "year": 2020,
+      "plateNumber": "22334-L-6",
+      "pricePerDay": 220,
+      "mileage": 65000,
+      "available": false,
+      "image": "https://placehold.co/600x400?text=Fiat+500"
+    },
+    {
+      "id": 12,
+      "brand": "Kia",
+      "model": "Sportage",
+      "category": "SUV",
+      "year": 2024,
+      "plateNumber": "33445-M-6",
+      "pricePerDay": 500,
+      "mileage": 9000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Kia+Sportage"
+    },
+    {
+      "id": 13,
+      "brand": "Citroen",
+      "model": "Berlingo",
+      "category": "Utilitaire",
+      "year": 2021,
+      "plateNumber": "44556-N-6",
+      "pricePerDay": 450,
+      "mileage": 55000,
+      "available": false,
+      "image": "https://placehold.co/600x400?text=Citroen+Berlingo"
+    },
+    {
+      "id": 14,
+      "brand": "Audi",
+      "model": "A4",
+      "category": "Luxe",
+      "year": 2023,
+      "plateNumber": "55667-P-6",
+      "pricePerDay": 800,
+      "mileage": 18000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Audi+A4"
+    },
+    {
+      "id": 15,
+      "brand": "Renault",
+      "model": "Kangoo",
+      "category": "Utilitaire",
+      "year": 2022,
+      "plateNumber": "66778-R-6",
+      "pricePerDay": 380,
+      "mileage": 40000,
+      "available": true,
+      "image": "https://placehold.co/600x400?text=Renault+Kangoo"
+    }
+  ]
+}
