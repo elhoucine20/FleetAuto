@@ -1,0 +1,19 @@
+@if (vehicle()) {
+  <div class="vehicle-detail">
+    <img
+      [src]="vehicle()!.image"
+      [alt]="vehicle()!.brand + ' ' + vehicle()!.model"
+    />
+
+    <h2>{{ vehicle()!.brand }} {{ vehicle()!.model }}</h2>
+
+    <p>Catégorie : {{ vehicle()!.category }}</p>
+    <p>Année : {{ vehicle()!.year }}</p>
+    <p>Immatriculation : {{ vehicle()!.plateNumber }}</p>
+    <p>Prix : {{ vehicle()!.pricePerDay }} DH / jour</p>
+    <p>Kilométrage : {{ vehicle()!.mileage }} km</p>
+    <p>{{ vehicle()!.available ? 'Disponible' : 'Non disponible' }}</p>
+  </div>
+} @else {
+  <p>Chargement du véhicule...</p>
+}

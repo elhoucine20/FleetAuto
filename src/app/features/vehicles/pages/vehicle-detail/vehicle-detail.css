@@ -1,0 +1,25 @@
+.vehicle-detail {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.vehicle-detail img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.vehicle-detail h2 {
+  color: #1e293b;
+  margin: 20px 0;
+}
+
+.vehicle-detail p {
+  color: #475569;
+  margin: 10px 0;
+}

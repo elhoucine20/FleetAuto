@@ -1,0 +1,9 @@
+<div class="vehicle-card" [routerLink]="['/vehicles',vehicle().id]">
+    <img [src]="vehicle().image" [alt]="vehicle().brand + ' ' + vehicle().model" />
+    <h3>{{ vehicle().brand }} {{ vehicle().model }}</h3>
+
+    <p>{{ vehicle().pricePerDay }} DH / jour</p>
+    <p>
+        {{ vehicle().available ? 'Disponible' : 'Non disponible' }}
+    </p>
+</div>

@@ -1,0 +1,13 @@
+@if (loading()) {
+  <p>Chargement des véhicules...</p>
+} @else if (errorMessage()) {
+  <p class="error-message">{{ errorMessage() }}</p>
+} @else if (vehicles().length === 0) {
+  <p>Aucun véhicule disponible pour le moment.</p>
+} @else {
+  <div class="vehicle-list">
+    @for (vehicle of vehicles(); track vehicle.id) {
+      <app-vehicle-card [vehicle]="vehicle" />
+    }
+  </div>
+}
