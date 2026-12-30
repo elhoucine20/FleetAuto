@@ -1,3 +1,5 @@
+
+<!-- Search Container -->
 <div class="search-container">
   <input
     type="text"
@@ -7,7 +9,21 @@
   />
 </div>
 
+<!-- Category Filter -->
+<div class="filter-container">
+  <select
+    [value]="categoryFilter()"
+    (change)="categoryFilter.set($any($event.target).value)"
+  >
+    <option value="">Toutes les catégories</option>
 
+    @for (category of categories(); track category) {
+      <option [value]="category">{{ category }}</option>
+    }
+  </select>
+</div>
+
+<!-- Display Vehicles -->
 @if (loading()) {
   <p>Chargement des véhicules...</p>
 } @else if (errorMessage()) {
@@ -15,9 +31,13 @@
 } @else if (vehicles().length === 0) {
   <p>Aucun véhicule disponible pour le moment.</p>
 } @else {
-  <div class="vehicle-list">
-    @for (vehicle of filteredVehicles(); track vehicle.id) {
-      <app-vehicle-card [vehicle]="vehicle" />
-    }
-  </div>
+  @if (filteredVehicles().length === 0) {
+    <p>Aucun véhicule ne correspond à votre recherche.</p>
+  } @else {
+    <div class="vehicle-list">
+      @for (vehicle of filteredVehicles(); track vehicle.id) {
+        <app-vehicle-card [vehicle]="vehicle" />
+      }
+    </div>
+  }
 }

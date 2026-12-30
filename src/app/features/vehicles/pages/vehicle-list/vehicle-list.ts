@@ -23,12 +23,15 @@ export class VehicleList implements OnInit {
   // signal pour term de search
   searchTerm = signal<string>('');
 
+  // signal pour le filtre par categorie
+  categoryFilter = signal<string>('');
+
   constructor(private vehicleService: VehicleService){}
 
 
   ngOnInit(): void {
     this.vehicleService.getVehicles().subscribe({
-      
+
       next: (data)=>{
         // this.vehicles = data;
         this.vehicles.set(data);
@@ -45,11 +48,26 @@ export class VehicleList implements OnInit {
   filteredVehicles = computed(()=>{
 
     const search = this.searchTerm().toLocaleLowerCase().trim();
+    const category = this.categoryFilter();
 
-    return this.vehicles().filter(vehicle =>
+    return this.vehicles().filter(vehicle =>{
+      const matchesSearch =
       vehicle.brand.toLowerCase().includes(search) ||
       vehicle.model.toLowerCase().includes(search) ||
-      vehicle.plateNumber.toLowerCase().includes(search)  
-    );
+      vehicle.plateNumber.toLowerCase().includes(search);
+    
+    const matchesCategory = category  === '' || vehicle.category === category;
+    return matchesSearch && matchesCategory;
+
+  });
+
+  });
+
+
+  // computed pour les categories 
+  categories = computed(()=>{
+    return [...new Set(
+      this.vehicles().map(vehicle => vehicle.category)
+    )];
   });
 }
