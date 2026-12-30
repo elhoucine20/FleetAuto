@@ -1,4 +1,4 @@
-import { Component , OnInit,signal  } from '@angular/core';
+import { Component , computed, OnInit,signal  } from '@angular/core';
 import { Vehicle } from '../../../../core/models/vehicle.model';
 import { VehicleService } from '../../../../core/services/vehicle.service';
 import { VehicleCard } from '../../components/vehicle-card/vehicle-card';
@@ -20,11 +20,15 @@ export class VehicleList implements OnInit {
   // errro message
   errorMessage = signal<string | null>(null);
 
+  // signal pour term de search
+  searchTerm = signal<string>('');
+
   constructor(private vehicleService: VehicleService){}
 
 
   ngOnInit(): void {
     this.vehicleService.getVehicles().subscribe({
+      
       next: (data)=>{
         // this.vehicles = data;
         this.vehicles.set(data);
@@ -37,4 +41,15 @@ export class VehicleList implements OnInit {
       }
     });
   }
+
+  filteredVehicles = computed(()=>{
+
+    const search = this.searchTerm().toLocaleLowerCase().trim();
+
+    return this.vehicles().filter(vehicle =>
+      vehicle.brand.toLowerCase().includes(search) ||
+      vehicle.model.toLowerCase().includes(search) ||
+      vehicle.plateNumber.toLowerCase().includes(search)  
+    );
+  });
 }
