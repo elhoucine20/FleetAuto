@@ -26,6 +26,9 @@ export class VehicleList implements OnInit {
   // signal pour le filtre par categorie
   categoryFilter = signal<string>('');
 
+  // sort signal 
+  sortOption = signal<string>('');
+
   constructor(private vehicleService: VehicleService){}
 
 
@@ -49,18 +52,28 @@ export class VehicleList implements OnInit {
 
     const search = this.searchTerm().toLocaleLowerCase().trim();
     const category = this.categoryFilter();
+    const sortOption = this.sortOption();
 
-    return this.vehicles().filter(vehicle =>{
+    const result = this.vehicles().filter(vehicle =>{
       const matchesSearch =
       vehicle.brand.toLowerCase().includes(search) ||
       vehicle.model.toLowerCase().includes(search) ||
       vehicle.plateNumber.toLowerCase().includes(search);
     
     const matchesCategory = category  === '' || vehicle.category === category;
-    return matchesSearch && matchesCategory;
 
+    return matchesSearch && matchesCategory;
   });
 
+  result.sort((a,b)=>{
+    if(sortOption === 'priceAsc'){
+      return a.pricePerDay - b.pricePerDay;
+    }else if(sortOption === 'priceDesc'){
+      return b.pricePerDay - a.pricePerDay;
+    }
+    return 0;
+  });
+     return result;  
   });
 
 

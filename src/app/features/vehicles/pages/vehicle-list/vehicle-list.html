@@ -23,6 +23,18 @@
   </select>
 </div>
 
+<!-- Sort par prix -->
+<div class="sort-container">
+  <select
+    [value]="sortOption()"
+    (change)="sortOption.set($any($event.target).value)"
+  >
+    <option value="">Trier par prix</option>
+    <option value="priceAsc">Prix : croissant</option>
+    <option value="priceDesc">Prix : décroissant</option>
+  </select>
+</div>
+
 <!-- Display Vehicles -->
 @if (loading()) {
   <p>Chargement des véhicules...</p>
