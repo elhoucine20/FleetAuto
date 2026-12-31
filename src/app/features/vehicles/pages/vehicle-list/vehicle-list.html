@@ -1,34 +1,23 @@
-
 <!-- Search Container -->
 <div class="search-container">
-  <input
-    type="text"
-    placeholder="Rechercher par marque, modèle ou matricule..."
-    [value]="searchTerm()"
-    (input)="searchTerm.set($any($event.target).value)"
-  />
+  <input type="text" placeholder="Rechercher par marque, modèle ou matricule..." [value]="searchTerm()"
+    (input)="searchTerm.set($any($event.target).value)" />
 </div>
 
 <!-- Category Filter -->
 <div class="filter-container">
-  <select
-    [value]="categoryFilter()"
-    (change)="categoryFilter.set($any($event.target).value)"
-  >
+  <select [value]="categoryFilter()" (change)="categoryFilter.set($any($event.target).value)">
     <option value="">Toutes les catégories</option>
 
     @for (category of categories(); track category) {
-      <option [value]="category">{{ category }}</option>
+    <option [value]="category">{{ category }}</option>
     }
   </select>
 </div>
 
 <!-- Sort par prix -->
 <div class="sort-container">
-  <select
-    [value]="sortOption()"
-    (change)="sortOption.set($any($event.target).value)"
-  >
+  <select [value]="sortOption()" (change)="sortOption.set($any($event.target).value)">
     <option value="">Trier par prix</option>
     <option value="priceAsc">Prix : croissant</option>
     <option value="priceDesc">Prix : décroissant</option>
@@ -37,19 +26,33 @@
 
 <!-- Display Vehicles -->
 @if (loading()) {
-  <p>Chargement des véhicules...</p>
+<p>Chargement des véhicules...</p>
 } @else if (errorMessage()) {
-  <p class="error-message">{{ errorMessage() }}</p>
+<p class="error-message">{{ errorMessage() }}</p>
 } @else if (vehicles().length === 0) {
-  <p>Aucun véhicule disponible pour le moment.</p>
+<p>Aucun véhicule disponible pour le moment.</p>
 } @else {
-  @if (filteredVehicles().length === 0) {
-    <p>Aucun véhicule ne correspond à votre recherche.</p>
-  } @else {
-    <div class="vehicle-list">
-      @for (vehicle of filteredVehicles(); track vehicle.id) {
-        <app-vehicle-card [vehicle]="vehicle" />
-      }
-    </div>
+@if (filteredVehicles().length === 0) {
+<p>Aucun véhicule ne correspond à votre recherche.</p>
+} @else {
+<div class="vehicle-list">
+  @for (vehicle of currentVehicles(); track vehicle.id) {
+  <app-vehicle-card [vehicle]="vehicle" />
   }
+</div>
+
+<div class="pagination">
+  <button (click)="currentPage.set(currentPage() - 1)" [disabled]="currentPage() === 1">
+    Précédent
+  </button>
+
+  <span>
+    Page {{ currentPage() }} / {{ totalPages() }}
+  </span>
+
+  <button (click)="currentPage.set(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
+    Suivant
+  </button>
+</div>
+}
 }

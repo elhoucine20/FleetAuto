@@ -1,4 +1,4 @@
-import { Component , computed, OnInit,signal  } from '@angular/core';
+import { Component , computed, effect, OnInit,signal  } from '@angular/core';
 import { Vehicle } from '../../../../core/models/vehicle.model';
 import { VehicleService } from '../../../../core/services/vehicle.service';
 import { VehicleCard } from '../../components/vehicle-card/vehicle-card';
@@ -29,7 +29,15 @@ export class VehicleList implements OnInit {
   // sort signal 
   sortOption = signal<string>('');
 
-  constructor(private vehicleService: VehicleService){}
+  constructor(private vehicleService: VehicleService){
+    effect(()=>{
+      this.searchTerm();
+      this.categoryFilter();
+      this.sortOption();
+
+      this.currentPage.set(1);
+    })
+  }
 
 
   ngOnInit(): void {
@@ -83,4 +91,22 @@ export class VehicleList implements OnInit {
       this.vehicles().map(vehicle => vehicle.category)
     )];
   });
+
+
+  // pagination signals
+  currentPage = signal<number>(1);
+  pageSize = signal<number>(6);
+
+  totalPages = computed(()=>{
+    return Math.ceil(this.filteredVehicles().length / this.pageSize())
+  });
+
+
+// Vehicules de la page actuelle
+ currentVehicles = computed(() => {
+   const start = (this.currentPage() - 1) * this.pageSize();
+   const end = start + this.pageSize();
+ 
+   return this.filteredVehicles().slice(start, end);
+ });
 }
