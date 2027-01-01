@@ -1,0 +1,125 @@
+<div class="form-container">
+
+  <div class="form-header">
+    <h2>Add New Vehicle</h2>
+    <p class="subtitle">Complete the information to add a vehicle to your fleet.</p>
+  </div>
+
+
+  @if (successMessage) {
+  <p class="success-message">{{ successMessage }}</p>
+}
+
+  <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-grid">
+
+      <!-- Brand -->
+      <div class="form-group">
+        <label for="brand">Brand</label>
+        <input id="brand" type="text" formControlName="brand" placeholder="Ex: Toyota">
+
+        @if (vehicleForm.controls.brand.touched && vehicleForm.controls.brand.invalid) {
+        <small class="error">Brand is required and must contain at least 2 characters.</small>
+        }
+      </div>
+
+      <!-- Model -->
+      <div class="form-group">
+        <label for="model">Model</label>
+        <input id="model" type="text" formControlName="model" placeholder="Ex: Corolla">
+
+        @if (vehicleForm.controls.model.touched && vehicleForm.controls.model.invalid) {
+        <small class="error">Model is required and must contain at least 2 characters.</small>
+        }
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category">
+          <option value="">Select category</option>
+          <option value="Citadine">Citadine</option>
+          <option value="Berline">Berline</option>
+          <option value="SUV">SUV</option>
+          <option value="Utilitaire">Utilitaire</option>
+          <option value="Luxe">Luxe</option>
+        </select>
+
+        @if (vehicleForm.controls.category.touched && vehicleForm.controls.category.invalid) {
+        <small class="error">Category is required.</small>
+        }
+      </div>
+
+      <!-- Year -->
+      <div class="form-group">
+        <label for="year">Year</label>
+        <input id="year" type="number" formControlName="year">
+        @if (vehicleForm.controls.year.touched && vehicleForm.controls.year.hasError('required')) {
+        <small class="error">Year is required.</small>
+        } @else if (vehicleForm.controls.year.touched && vehicleForm.controls.year.hasError('min')) {
+        <small class="error">Year must be at least 1900.</small>
+        }
+      </div>
+
+      <!-- Plate Number -->
+      <div class="form-group">
+        <label for="plateNumber">Plate Number</label>
+        <input id="plateNumber" type="text" formControlName="plateNumber">
+
+        @if (vehicleForm.controls.plateNumber.touched && vehicleForm.controls.plateNumber.invalid) {
+        <small class="error">Plate number is required.</small>
+        }
+      </div>
+
+      <!-- Price -->
+      <div class="form-group">
+        <label for="pricePerDay">Price Per Day (DH)</label>
+        <input id="pricePerDay" type="number" formControlName="pricePerDay">
+
+        @if (vehicleForm.controls.pricePerDay.touched && vehicleForm.controls.pricePerDay.hasError('required')) {
+        <small class="error">Price is required.</small>
+        } @else if (vehicleForm.controls.pricePerDay.touched && vehicleForm.controls.pricePerDay.hasError('min')) {
+        <small class="error">Price must be greater than 0.</small>
+        }
+      </div>
+
+      <!-- Mileage -->
+      <div class="form-group">
+        <label for="mileage">Mileage (KM)</label>
+        <input id="mileage" type="number" formControlName="mileage">
+
+        @if (vehicleForm.controls.mileage.touched && vehicleForm.controls.mileage.hasError('required')) {
+        <small class="error">Mileage is required.</small>
+        } @else if (vehicleForm.controls.mileage.touched && vehicleForm.controls.mileage.hasError('min')) {
+        <small class="error">Mileage cannot be negative.</small>
+        }
+      </div>
+
+      <!-- Image -->
+      <div class="form-group">
+        <label for="image">Image URL</label>
+        <input id="image" type="text" formControlName="image" placeholder="https://example.com/car.jpg">
+
+        @if (vehicleForm.controls.image.touched && vehicleForm.controls.image.invalid) {
+        <small class="error">Image URL is required.</small>
+        }
+      </div>
+
+      <!-- Availability -->
+      <div class="form-group">
+        <label for="available">Availability</label>
+        <div class="checkbox-wrapper">
+          <input id="available" type="checkbox" formControlName="available">
+          <span>Vehicle available</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">Save Vehicle</button>
+    </div>
+
+  </form>
+</div>

@@ -179,6 +179,66 @@
       "mileage": 40000,
       "available": true,
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Kangoo_III_Rapid_E-Tech_1X7A6132.jpg?width=600"
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla",
+      "category": "Berline",
+      "year": 2022,
+      "plateNumber": "12345-A-6",
+      "pricePerDay": 350,
+      "mileage": 45000,
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800",
+      "id": 16
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla",
+      "category": "Berline",
+      "year": 2022,
+      "plateNumber": "12345-A-6",
+      "pricePerDay": 350,
+      "mileage": 45000,
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800",
+      "id": 17
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla",
+      "category": "Berline",
+      "year": 2022,
+      "plateNumber": "12345-A-6",
+      "pricePerDay": 350,
+      "mileage": 45000,
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800",
+      "id": 18
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla",
+      "category": "Berline",
+      "year": 2022,
+      "plateNumber": "12345-A-6",
+      "pricePerDay": 350,
+      "mileage": 45000,
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800",
+      "id": 19
+    },
+    {
+      "brand": "Curis dolorem pauper surculus.",
+      "model": "Teres illo caries a.",
+      "category": "Luxe",
+      "year": 2609,
+      "plateNumber": "137",
+      "pricePerDay": 560,
+      "mileage": 462,
+      "available": true,
+      "image": "Possimus cerno defetiscor claustrum at.",
+      "id": 20
     }
   ]
 }
