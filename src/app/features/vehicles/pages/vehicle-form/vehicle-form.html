@@ -6,8 +6,8 @@
   </div>
 
 
-  @if (successMessage) {
-  <p class="success-message">{{ successMessage }}</p>
+  @if (successMessage()) {
+  <p class="success-message">{{ successMessage() }}</p>
 }
 
   <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">

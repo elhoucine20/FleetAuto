@@ -2,7 +2,7 @@
   "vehicles": [
     {
       "id": 1,
-      "brand": "Dacia",
+      "brand": "Daciaa",
       "model": "Logan",
       "category": "Berline",
       "year": 2022,
@@ -239,6 +239,18 @@
       "available": true,
       "image": "Possimus cerno defetiscor claustrum at.",
       "id": 20
+    },
+    {
+      "brand": "Succedo suppellex magnam termes voluptatibus consuasor tyrannus timidus.",
+      "model": "Bibo videlicet acquiro altus.",
+      "category": "Berline",
+      "year": 2000,
+      "plateNumber": "283",
+      "pricePerDay": 494,
+      "mileage": 450,
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800",
+      "id": 21
     }
   ]
 }

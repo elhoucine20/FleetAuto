@@ -12,6 +12,10 @@ export const routes: Routes = [
         path:'vehicles/new',
         component: VehicleForm
     },
+    { 
+        path: 'vehicles/edit/:id', 
+        component: VehicleForm 
+    },
     {
         path: 'vehicles/:id',
         component: VehicleDetail

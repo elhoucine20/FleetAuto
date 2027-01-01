@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { VehicleService } from '../../../../core/services/vehicle.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-vehicle-form',
@@ -8,14 +9,18 @@ import { VehicleService } from '../../../../core/services/vehicle.service';
   templateUrl: './vehicle-form.html',
   styleUrl: './vehicle-form.css',
 })
-export class VehicleForm {
+export class VehicleForm implements OnInit{
 
   private fb = inject(FormBuilder);
   private vehicleService = inject(VehicleService);
 
+  // Inject ActivatedRoute to get the route parameters
+  private route = inject(ActivatedRoute);
+
+  id = Number(this.route.snapshot.paramMap.get('id'));
 
   // Variable to the success message
-  successMessage = '';
+successMessage = signal<string>('');
 
   vehicleForm = this.fb.nonNullable.group({
     brand: ['',[Validators.required,Validators.minLength(2)]],
@@ -36,29 +41,59 @@ export class VehicleForm {
       this.vehicleForm.markAllAsTouched();
       return;
     }
-  const newVehicle = this.vehicleForm.getRawValue();
+  // const newVehicle = this.vehicleForm.getRawValue();
 
-  this.vehicleService.addVehicle(newVehicle).subscribe({
+const vehicleData = this.vehicleForm.getRawValue();
+
+if (this.id > 0) {
+  this.vehicleService.updateVehicle(this.id, {
+    id: this.id,
+    ...vehicleData
+  }).subscribe({
     next: (vehicle) => {
-      this.successMessage = 'Vehicle added successfully!';
-      // this.vehicleForm.reset();
+      this.successMessage.set('Vehicle updated successfully!');
+      console.log('Vehicle updated:', vehicle);
+    },
+    error: (error) => {
+      console.error('Error updating vehicle:', error);
+    }
+  });
+
+} else {
+  this.vehicleService.addVehicle(vehicleData).subscribe({
+    next: (vehicle) => {
+      this.successMessage.set('Vehicle added successfully!');
       this.vehicleForm.reset({
-            brand: '',
-             model: '',
-             category: '',
-             year: 2025,
-             plateNumber: '',
-             pricePerDay: 0,
-             mileage: 0,
-             available: true,
-             image: '' 
+        brand: '',
+        model: '',
+        category: '',
+        year: 2025,
+        plateNumber: '',
+        pricePerDay: 0,
+        mileage: 0,
+        available: true,
+        image: ''
       });
-      console.log('Vehicle added successfully:', vehicle);
+      console.log('Vehicle added:', vehicle);
     },
     error: (error) => {
       console.error('Error adding vehicle:', error);
     }
   });
+}
   }
+
+  ngOnInit(): void {
+  if (this.id > 0) {
+    this.vehicleService.getVehicleById(this.id).subscribe({
+      next: (vehicle) => {
+        this.vehicleForm.patchValue(vehicle);
+      },
+      error: (error) => {
+        console.error('Error loading vehicle:', error);
+      }
+    });
+  }
+}
 
 }
