@@ -1,14 +1,14 @@
 <div class="form-container">
 
   <div class="form-header">
-    <h2>Add New Vehicle</h2>
+    <h2>{{ id > 0 ? 'Edit Vehicle' : 'Add New Vehicle' }}</h2>
     <p class="subtitle">Complete the information to add a vehicle to your fleet.</p>
   </div>
 
 
   @if (successMessage()) {
   <p class="success-message">{{ successMessage() }}</p>
-}
+  }
 
   <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
 
@@ -118,7 +118,7 @@
     </div>
 
     <div class="form-actions">
-      <button type="submit">Save Vehicle</button>
+      <button type="submit"> {{ id > 0 ? 'Update Vehicle' : 'Save Vehicle' }}</button>
     </div>
 
   </form>
