@@ -1,11 +1,13 @@
-
 <nav class="navbar">
-  <div class="logo">
-    FleetAuto
-  </div>
+  <div class="logo">FleetAuto</div>
 
   <ul class="nav-links">
-    <li>Dashboard</li>
-    <li>Vehicles</li>
+    <li>
+<a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    </li>
+
+    <li>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Vehicles</a>
+    </li>
   </ul>
 </nav>

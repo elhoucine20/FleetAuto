@@ -1,0 +1,28 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  <p>Overview of your vehicle fleet</p>
+
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <h3>Total Vehicles</h3>
+      <p>{{ totalVehicles() }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Available Vehicles</h3>
+      <p>{{ availableVehicles() }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Unavailable Vehicles</h3>
+      <p>{{ unavailableVehicles() }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Average Price</h3>
+      <p>{{ averagePrice() }} DH</p>
+    </div>
+
+  </div>
+</div>
