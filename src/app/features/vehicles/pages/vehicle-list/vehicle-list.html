@@ -37,7 +37,7 @@
 } @else {
 <div class="vehicle-list">
   @for (vehicle of currentVehicles(); track vehicle.id) {
-  <app-vehicle-card [vehicle]="vehicle" />
+  <app-vehicle-card [vehicle]="vehicle" (deleteVehicle)="onDeleteVehicle($event)" />
   }
 </div>
 

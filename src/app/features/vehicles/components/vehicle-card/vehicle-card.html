@@ -6,4 +6,10 @@
     <p>
         {{ vehicle().available ? 'Disponible' : 'Non disponible' }}
     </p>
+    <button
+  type="button"
+  (click)="$event.stopPropagation(); deleteVehicle.emit(vehicle().id)"
+>
+  Delete
+</button>
 </div>

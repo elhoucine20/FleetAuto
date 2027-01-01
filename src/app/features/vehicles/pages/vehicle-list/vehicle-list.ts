@@ -109,4 +109,28 @@ export class VehicleList implements OnInit {
  
    return this.filteredVehicles().slice(start, end);
  });
+
+
+
+ // delete vehicle method
+ onDeleteVehicle(id: number): void {
+  const confirmed = confirm('Are you sure you want to delete this vehicle?');
+
+  if (!confirmed) {
+    return;
+  }
+
+  this.vehicleService.deleteVehicle(id).subscribe({
+    next: () => {
+      this.vehicles.update(vehicles =>
+        vehicles.filter(vehicle => vehicle.id !== id)
+      );
+
+      console.log('Vehicle deleted successfully');
+    },
+    error: (error) => {
+      console.error('Error deleting vehicle:', error);
+    }
+  });
+}
 }
