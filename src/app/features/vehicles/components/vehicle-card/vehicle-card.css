@@ -3,11 +3,20 @@
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 16px;
-  width: 280px;
+  width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .vehicle-card img {
+  display: block;
   width: 100%;
   height: 180px;
   object-fit: cover;
@@ -22,4 +31,19 @@
 .vehicle-card p {
   color: #475569;
   margin: 6px 0;
+}
+
+.vehicle-card button {
+  margin-top: 12px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.vehicle-card button:hover {
+  background-color: #b91c1c;
 }

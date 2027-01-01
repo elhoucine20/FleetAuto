@@ -1,3 +1,59 @@
+
+/* Search, Filter and Sort */
+.search-container,
+.filter-container,
+.sort-container {
+  width: 100%;
+}
+
+.search-container input,
+.filter-container select,
+.sort-container select {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-container input:focus,
+.filter-container select:focus,
+.sort-container select:focus {
+  border-color: #64748b;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.12);
+}
+
+.search-container input::placeholder {
+  color: #94a3b8;
+}
+
+.filter-container select,
+.sort-container select {
+  cursor: pointer;
+}
+
+/* Toolbar Layout */
+.search-container,
+.filter-container,
+.sort-container {
+  box-sizing: border-box;
+}
+
+.search-container {
+  flex: 2;
+}
+
+.filter-container,
+.sort-container {
+  flex: 1;
+}
+
+/* Vehicles Grid */
 .vehicle-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -5,4 +61,85 @@
   padding: 30px 40px;
   max-width: 1400px;
   margin: 0 auto;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.pagination button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #334155;
+}
+
+.pagination button:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #475569;
+  font-weight: 500;
+}
+
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1400px;
+  margin: 30px auto 0;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 20px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vehicle-list {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .pagination {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vehicle-list {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pagination button {
+    padding: 9px 14px;
+  }
 }
